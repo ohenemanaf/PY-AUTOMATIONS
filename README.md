@@ -1,34 +1,27 @@
+# Python automations
 
-Analysing
-# 🤖 Automations
+Small Python scripts that save me a few clicks every day. They have no dependencies beyond Python's standard library.
 
-A collection of personal Python automation scripts and desktop shortcuts designed to simplify everyday workflows.
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+![Windows](https://img.shields.io/badge/platform-Windows-0078D4?logo=windows&logoColor=white)
 
----
+## Scripts
 
-## 📁 Included Scripts
+### Battery cycle checker: [`battery_check.pyw`](battery_check.pyw)
 
-* **Battery Checker (`battery_checker.py`)**  
-  A lightweight Python script that retrieves your Windows laptop's battery cycle count (using WMI/PowerShell with an XML report fallback) and displays it in a clean GUI popup along with health tips.
+Shows how many charge cycles a Windows laptop battery has been through, in a small pop-up window, with a tip for keeping the battery healthy.
 
----
+- It asks Windows directly (WMI, through PowerShell) for the battery's cycle count.
+- If that's blocked, it falls back to Windows' own battery report (`powercfg /batteryreport`).
+- It's sharp on high-resolution screens.
+- The `.pyw` extension means it runs without opening a console window.
 
-## 🚀 How to Run
+```
+python battery_check.pyw
+```
 
-1. Clone or download this repository to your local machine.
-2. Ensure you have Python installed.
-3. Run any script directly from your terminal or command prompt:
-   ```bash
-   python battery_checker.py
-   ```
+## Run a script from a desktop shortcut
 
----
-
-## 🔗 Creating a Quick Desktop Shortcut
-
-If you want to run your scripts with a quick double-click from your desktop:
-1. Right-click on your desktop, select **New**, then click **Shortcut**.
-2. Enter the command to run your script using Python, for example:
-   ```text
-   python "C:\Path\To\Your\Automations\battery_checker.py"
-   ```
+1. Right-click the desktop and choose **New → Shortcut**.
+2. For the location, enter `pythonw "C:\path\to\py-automations\battery_check.pyw"`.
+3. Give the shortcut a name. Double-click it whenever you want to check.
