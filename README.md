@@ -1,6 +1,9 @@
-# Automation Tools
+# Python automations
 
-A personal collection of small Python automation scripts for Windows.
+Small Python scripts that save a few clicks every day.
+
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+![Windows](https://img.shields.io/badge/platform-Windows-0078D4?logo=windows&logoColor=white)
 
 ## How to run
 
@@ -18,29 +21,35 @@ A personal collection of small Python automation scripts for Windows.
 | Script | Type | What it does |
 |--------|------|--------------|
 | `Automation_Hub.pyw` | GUI | Central control panel that launches every other tool. |
-| `MicroLearningMentor.pyw` | GUI | Opens your full content-creation workspace (AI chats, VS Code, OBS, CapCut, Affinity, folders, YouTube/TikTok). |
+| `MicroLearningMentor.pyw` | GUI | Opens the full content-creation workspace (AI chats, VS Code, OBS, CapCut, Affinity, folders, YouTube/TikTok). |
 | `dev_mode_angela.pyw` | Launcher | Opens ChatGPT, Gemini, DeepSeek, YouTube, GitHub, Udemy, and VS Code. |
 | `scrcpy_launcher.pyw` | GUI | Launches `scrcpy` (Android screen mirroring) with selectable options. |
-| `battery_check.pyw` | Utility | Shows your laptop battery cycle count. |
-| `organize_downloads.py` | CLI | Sorts your Downloads folder by file type; can also watch for new files in real time (needs `watchdog`). |
-| `security_trap.py` | Utility | Captures sharp "intruder" photos from your webcam and hides them in a log folder. |
-| `capture_text.py` | CLI | Screenshots the screen and extracts text via OCR (needs Tesseract + pyautogui + pytesseract). |
-| `clipboard_ai.py` | CLI | Watches the clipboard and saves code snippets to a Markdown log (needs `pyperclip`). |
+| `battery_check.pyw` | Utility | Shows the laptop battery cycle count in a pop-up. |
+| `organize_downloads.py` | CLI | Sorts the Downloads folder by file type; can also watch for new files in real time. |
+| `security_trap.py` | Utility | Captures sharp "intruder" photos from the webcam and hides them in a log folder. |
+| `capture_text.py` | CLI | Screenshots the screen and extracts text via OCR. |
+| `clipboard_ai.py` | CLI | Watches the clipboard and saves code snippets to a Markdown log. |
 | `git_auto.py` | CLI | Interactive git status / commit / push helper. |
 | `clean_cache.py` | CLI | Deletes `__pycache__` and other cache folders from a project directory. |
 | `focus.py` | CLI | Pomodoro focus timer (25 min work / 5 min break) that opens focus music. |
 | `launch_project.py` | CLI | Opens a configured project in VS Code and its dev URL in the browser. |
 | `study.py` | CLI | Opens a course folder and study resources for a chosen subject. |
 | `backup.py` | CLI | Zips a chosen folder into a timestamped backup. |
-| `bulk_resize.py` | CLI | Resizes every image in a folder to a chosen width (needs Pillow). |
+| `bulk_resize.py` | CLI | Resizes every image in a folder to a chosen width. |
 | `duplicate_finder.py` | CLI | Finds duplicate files by content hash and can delete the extra copies. |
 
-## Missing dependencies
+## Install dependencies
 
-A few tools need extra packages that aren't installed yet. Install them with:
+A few tools need extra packages:
 
 ```powershell
 py -m pip install watchdog pyperclip pyautogui pytesseract
 ```
 
 (`cv2`, `numpy`, `Pillow`, and `customtkinter` are already installed under `py`.)
+
+## Run a script from a desktop shortcut
+
+1. Right-click the desktop and choose **New → Shortcut**.
+2. For the location, enter `pyw "C:\path\to\py-automations\battery_check.pyw"` (use `py` instead of `pyw` for console scripts).
+3. Give the shortcut a name. Double-click it whenever you want to check.
